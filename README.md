@@ -1,6 +1,15 @@
 # OS.PORTFOLIO
 
-Welcome to the OS.PORTFOLIO project! This is a dynamic, retro-futuristic portfolio application built with React, Vite, and Firebase.
+Welcome to the **OS.PORTFOLIO** project! 
+
+This is a dynamic, retro-futuristic portfolio application built with **React**, **Vite**, and **Firebase**. The project aims to provide a fast, aesthetically appealing alternative to standard web portfolios by using a terminal/cyberpunk-themed interface. It leverages React's component-based architecture for smooth transitions and Firebase Firestore to securely capture incoming contact requests.
+
+### Key Features
+- 🚀 **Modern Tech Stack**: Uses React 19 combined with Vite for incredibly fast builds and hot-module replacement.
+- 💻 **Terminal Aesthetic**: Custom brutalist UI components and a monospace-heavy typography setup.
+- 🔥 **Firebase Integration**: Built-in cloud database connection mapped in `Contact.jsx` for capturing messages in real time.
+- 🎨 **Responsive & Accessible**: Clean navigation structure and scalable CSS for all device sizes.
+- 📊 **Architecture Diagrams**: Detailed visual workflows are available. We have included an `architecture.drawio` file mapping the relationship between the React frontend and the Firebase backend for you to inspect!
 
 ## Setup Instructions
 
