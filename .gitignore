@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local settings and shared configuration templates
+.env
+.env.*
+!.env.example

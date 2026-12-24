@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { db } from '../firebase';
-import { collection, addDoc } from 'firebase/firestore';
+import { submitContact } from '../services/contacts';
 
 function Contact() {
     const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -14,12 +13,7 @@ function Contact() {
         e.preventDefault();
         setStatus('Sending...');
         try {
-            // NOTE: Firebase needs to be configured in src/firebase.js with accurate keys
-            // for this to write to a real DB. For now, it will attempt and potentially fail if unconfigured.
-            await addDoc(collection(db, "contacts"), {
-                ...formData,
-                timestamp: new Date()
-            });
+            await submitContact(formData);
             setStatus('Message delivered to database.');
             setFormData({ name: '', email: '', message: '' });
         } catch (error) {
