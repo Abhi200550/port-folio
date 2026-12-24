@@ -1,65 +1,37 @@
-function Projects() {
-    return (
-        <>
-            <section className="grid-item section-header" id="projects">
-                <h2>&gt; SELECT * FROM Case_Studies;</h2>
-            </section>
+import { Link, useParams } from 'react-router-dom'
+import { projects } from '../projects'
 
-            {/* Project 1 */}
-            <section className="grid-item project-card">
-                <div className="project-info">
-                    <div className="project-meta">
-                        <span className="project-year">2026</span>
-                        <span className="project-type">FULL-STACK AI</span>
-                    </div>
-                    <h3 className="project-title">Ultra Engine</h3>
-                    <p className="project-desc">A deep integration of AI-driven test operation generation.</p>
-
-                    <div className="architecture-snippet">
-                        <div className="snippet-header">System Architecture</div>
-                        <pre><code>{`Client <-> React/Vite
-API <-> Python FastAPI
-DB <-> PostgreSQL + pgvector
-AI <-> LLM Orchestration`}</code></pre>
-                    </div>
-
-                    <a href="#" className="view-project-link">VIEW_CASE_STUDY <span className="arrow">-&gt;</span></a>
-                </div>
-                <div className="project-visual">
-                    <div className="visual-placeholder blueprint-grid">
-                        <span>VISUAL_RENDER_01</span>
-                    </div>
-                </div>
-            </section>
-
-            {/* Project 2 */}
-            <section className="grid-item project-card reverse">
-                <div className="project-info">
-                    <div className="project-meta">
-                        <span className="project-year">2025</span>
-                        <span className="project-type">WEB3 / DEFI</span>
-                    </div>
-                    <h3 className="project-title">Nexus Protocol</h3>
-                    <p className="project-desc">A highly scalable decentralized protocol visualizer interface.</p>
-
-                    <div className="architecture-snippet">
-                        <div className="snippet-header">System Architecture</div>
-                        <pre><code>{`Client <-> Next.js
-Contract <-> Solidity
-Indexer <-> Graph API
-State <-> Zustand`}</code></pre>
-                    </div>
-
-                    <a href="#" className="view-project-link">VIEW_CASE_STUDY <span className="arrow">-&gt;</span></a>
-                </div>
-                <div className="project-visual">
-                    <div className="visual-placeholder radar-grid">
-                        <span>VISUAL_RENDER_02</span>
-                    </div>
-                </div>
-            </section>
-        </>
-    );
+function Graphic({index}) {
+  const shapes = [
+    <g key="s">{Array.from({length:16},(_,i)=><rect key={i} x={-52+i*3} y={-25-i*2} width="84" height="64" rx="6" transform="skewY(-18)"/>)}</g>,
+    <g key="e" transform="scale(1 .66) rotate(45)">{Array.from({length:25},(_,i)=><rect key={i} x={i%5*26-63} y={Math.floor(i/5)*26-63} width="22" height="22" fillOpacity={i%3===0?.8:.15} fill="currentColor"/>)}</g>,
+    <g key="v">{Array.from({length:22},(_,i)=><ellipse key={i} rx={16+i*2} ry="48" transform={'rotate('+i*8+')'}/>)}</g>
+  ]
+  return <svg className={'art art'+index%3} aria-hidden="true" viewBox="-150 -80 300 160"><g fill="none" stroke="currentColor">{shapes[index%3]}</g></svg>
 }
 
-export default Projects;
+export default function Projects({featured=false}) {
+  const {slug}=useParams()
+  if(slug) {
+    const item=projects.find(p=>p.slug===slug)
+    if(!item) return <section><h1>Project not found</h1><Link to="/projects">All projects</Link></section>
+    return <section className="detail">
+      <Link className="mono" to="/projects">← All projects</Link>
+      <h1>{item.title}</h1><div className="stack">{item.stack}</div>
+      <h2>The problem</h2><p>{item.problem}</p>
+      <h2>What I built</h2><p>{item.build}</p>
+      <h2>Testing and limitations</h2><p>{item.check}</p>
+      <a className="primary" href={'https://github.com/Abhi200550/'+item.repo+'/tree/refactor/project-structure-dec24'}>View source on GitHub ↗</a>
+    </section>
+  }
+  const Heading=featured?'h2':'h1'
+  return <section className="work">
+    <div className="row"><Heading>{featured?'Selected work':'Projects'}</Heading>{featured&&<Link to="/projects">View all six →</Link>}</div>
+    <div className="cards">{projects.slice(0,featured?3:projects.length).map((item,index)=>
+      <Link className="card" key={item.slug} to={'/projects/'+item.slug}>
+        <Graphic index={index}/>
+        <div className="info"><small className="mono">{item.area}</small>
+        <h3>{item.title} <span>↗</span></h3><p>{item.line}</p><div className="stack">{item.stack}</div></div>
+      </Link>)}</div>
+  </section>
+}
