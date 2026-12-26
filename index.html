@@ -5,7 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Abhishek C N, Computer Science and Design student in Bengaluru. Selected projects in frontend engineering, full-stack applications and applied AI." />
   <link rel="icon" href="/favicon.svg" />
-  <title>Abhishek C N | Developer & Designer</title>
-</head>
-<body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
+  <title>Abhishek C N | Developer &amp; Designer</title>
+  <meta name="theme-color" content="#163c35" />
+    <style>
+      :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+        outline: 3px solid #2563eb;
+        outline-offset: 3px;
+        box-shadow: 0 0 0 3px white;
+      }
+      @media (pointer: coarse) and (max-width: 768px) {
+        :where(input, select, textarea):not([type="checkbox"], [type="radio"], [type="range"]) {
+          font-size: max(16px, 1em);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html:focus-within, html { scroll-behavior: auto !important; }
+        :where(a, button, input, select, textarea) { transition-duration: 0s !important; }
+      }
+    </style>
+  </head>
+<body><noscript>Enable JavaScript to use Abhishek C N.</noscript>
+    <div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
 </html>
